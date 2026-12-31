@@ -1,0 +1,4 @@
+* text=auto eol=lf
+disciplines/*.html linguist-generated
+roles/*.html linguist-generated
+sitemap.xml linguist-generated

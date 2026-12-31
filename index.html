@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<title>Public Health Skill Tree for Local Health Departments</title>
+<meta name="description" content="A free, interactive map of 73 skills for local health department staff. Track what you can do, follow a role path and find free public health training.">
+<link rel="canonical" href="https://jdc724.github.io/public-health-skill-tree/">
+<meta name="theme-color" content="#0c3a34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Public Health Skill Tree">
+<meta property="og:title" content="Public Health Skill Tree for Local Health Departments">
+<meta property="og:description" content="A free, interactive map of 73 skills for local health department staff. Track what you can do, follow a role path and find free public health training.">
+<meta property="og:url" content="https://jdc724.github.io/public-health-skill-tree/">
+<meta property="og:image" content="https://jdc724.github.io/public-health-skill-tree/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A radial wheel of public health skills beside the words Public Health Skill Tree">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Public Health Skill Tree","url":"https://jdc724.github.io/public-health-skill-tree/","inLanguage":"en"},{"@type":"WebApplication","name":"Public Health Skill Tree","url":"https://jdc724.github.io/public-health-skill-tree/","description":"A free, interactive map of 73 skills for local health department staff. Track what you can do, follow a role path and find free public health training.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://jdc724.github.io/public-health-skill-tree/assets/img/social-card.png","dateModified":"2026-12-31","audience":{"@type":"Audience","audienceType":"Local health department staff"}}]}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to main content</a>
+<header>
+<a class="brand" href="./">Public health skill tree</a>
+<nav aria-label="Main"><ul>
+<li><a href="#tree">Skills</a></li><li><a href="#plan">My plan</a></li><li><a href="#library">Resources</a></li><li><a href="disciplines/">Disciplines</a></li><li><a href="roles/">Roles</a></li>
+</ul></nav>
+<button id="find-open" type="button">Find a skill</button>
+</header>
+<main id="main" tabindex="-1">
+<section id="v-tree" aria-labelledby="h-tree">
+<div class="stage">
+<div class="top"><h1 id="h-tree" tabindex="-1">Skills for local health departments</h1>
+<div><label for="role">Highlight a role</label><select id="role"></select></div></div>
+<svg id="wheel" viewBox="0 0 1000 1000" role="group" aria-label="Skill wheel. Use the left and right arrow keys to move between disciplines."></svg>
+<div class="pick">
+<button type="button" id="prev"><span class="vh">Previous discipline</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<div><label for="disc">Discipline</label><select id="disc" style="width:100%"></select></div>
+<button type="button" id="next"><span class="vh">Next discipline</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+</div>
+<div class="key"><span style="--c:var(--base)">Foundations</span><span style="--c:var(--area)">Program areas</span><span style="--c:var(--cap)">Capabilities</span></div>
+</div>
+<div class="panel" id="panel"></div>
+</section>
+<section class="page" id="v-plan" hidden aria-labelledby="h-plan">
+<h1 id="h-plan" tabindex="-1">My plan</h1>
+<p class="lead">Pick your role to see which skills matter most, then choose a few to work on.</p>
+<div class="f" style="max-width:420px"><label for="role2">My role</label><select id="role2"></select></div>
+<div id="plan-body"></div>
+</section>
+<section class="page" id="v-library" hidden aria-labelledby="h-library">
+<h1 id="h-library" tabindex="-1">Free training and references</h1>
+<p class="lead">Mostly from federal agencies, universities and public health associations. Some courses ask you to create a free account.</p>
+<div class="row"><div class="f"><label for="lib-q">Search resources</label><input id="lib-q" type="search" autocomplete="off"></div><div class="f"><label for="lib-k">Type</label><select id="lib-k"></select></div></div>
+<p id="lib-n" role="status" class="mut"></p><ul id="lib-list" class="res lib"></ul>
+</section>
+</main>
+<!-- browse:start -->
+<div class="browse"><div>
+<nav aria-labelledby="browse-d"><h2 id="browse-d">Browse by discipline</h2><ul>
+<li><a href="disciplines/public-health-foundations.html">Public health foundations</a></li>
+<li><a href="disciplines/communicable-disease-control.html">Communicable disease control</a></li>
+<li><a href="disciplines/chronic-disease-and-injury-prevention.html">Chronic disease and injury prevention</a></li>
+<li><a href="disciplines/environmental-public-health.html">Environmental public health</a></li>
+<li><a href="disciplines/maternal-child-and-family-health.html">Maternal, child and family health</a></li>
+<li><a href="disciplines/access-and-linkage-to-clinical-care.html">Access and linkage to clinical care</a></li>
+<li><a href="disciplines/assessment-and-surveillance.html">Assessment and surveillance</a></li>
+<li><a href="disciplines/community-partnership-development.html">Community partnership development</a></li>
+<li><a href="disciplines/equity.html">Equity</a></li>
+<li><a href="disciplines/organizational-competencies.html">Organizational competencies</a></li>
+<li><a href="disciplines/policy-development-and-support.html">Policy development and support</a></li>
+<li><a href="disciplines/accountability-and-performance.html">Accountability and performance</a></li>
+<li><a href="disciplines/emergency-preparedness-and-response.html">Emergency preparedness and response</a></li>
+<li><a href="disciplines/communications.html">Communications</a></li>
+</ul></nav>
+<nav aria-labelledby="browse-r"><h2 id="browse-r">Browse by role</h2><ul>
+<li><a href="roles/new-public-health-employee.html">New public health employee</a></li>
+<li><a href="roles/public-health-nurse.html">Public health nurse</a></li>
+<li><a href="roles/environmental-health-specialist.html">Environmental health specialist</a></li>
+<li><a href="roles/epidemiologist.html">Epidemiologist</a></li>
+<li><a href="roles/disease-intervention-specialist.html">Disease intervention specialist</a></li>
+<li><a href="roles/health-educator.html">Health educator</a></li>
+<li><a href="roles/community-health-worker.html">Community health worker</a></li>
+<li><a href="roles/public-health-preparedness-coordinator.html">Public health preparedness coordinator</a></li>
+<li><a href="roles/public-health-administration-and-finance.html">Public health administration and finance</a></li>
+<li><a href="roles/public-health-program-manager.html">Public health program manager</a></li>
+<li><a href="roles/health-officer-and-health-department-director.html">Health officer and health department director</a></li>
+</ul></nav>
+</div></div>
+<!-- browse:end -->
+<!-- footer:start -->
+<footer>
+<p>Progress is saved only in this browser. Nothing you tick is sent anywhere.</p>
+<p>The disciplines follow the Foundational Public Health Services: five program areas and eight capabilities, plus shared foundations. The skill statements, levels and role paths are a starting point, not an official curriculum. Your state’s laws, licensing rules and local protocols come first.</p>
+<p>Updated <time datetime="2026-12-31">December 31, 2026</time>. Skill content is free to reuse with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<nav aria-label="Footer"><ul><li><a href="./">Skill wheel</a></li><li><a href="https://github.com/jdc724/public-health-skill-tree">Source code on GitHub</a></li><li><a href="https://github.com/jdc724/public-health-skill-tree/issues/new/choose">Report a problem</a></li></ul></nav>
+</footer>
+<!-- footer:end -->
+<dialog id="find" aria-labelledby="find-h">
+<div class="row sp"><h2 id="find-h">Find a skill</h2><button type="button" id="find-x">Close</button></div>
+<div><label for="find-q" style="font-weight:600">Search by skill, task or topic</label><input id="find-q" type="text" enterkeyhint="search" autocomplete="off" placeholder="Try naloxone, interpreter or budget"></div>
+<p id="find-n" role="status" class="mut"></p><ul id="find-list" class="skills"></ul>
+</dialog>
+<dialog id="reset" aria-labelledby="reset-h"><h2 id="reset-h">Clear all your progress?</h2><p>This removes every tick, your plan and your role. It cannot be undone.</p><div class="row"><button type="button" id="reset-no">Keep my progress</button><button type="button" id="reset-yes" class="go">Clear everything</button></div></dialog>
+<p id="say" role="status" class="vh"></p>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
