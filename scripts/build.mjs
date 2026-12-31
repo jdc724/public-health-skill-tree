@@ -11,6 +11,7 @@ const {
   site: SITE,
   updated: UPDATED,
   googleSiteVerification: GOOGLE,
+  connect: CONNECT,
   repository,
 } = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
 const checking = process.argv.includes('--check');
@@ -55,11 +56,25 @@ ${list(roles, (r) => `<li><a href="${base}roles/${r.slug}.html">${esc(r.name)}</
 </ul></nav>
 </div></div>`;
 
+// Floating invitation. It stays hidden unless connect.js runs, so it can always be closed.
+const connect = (base) =>
+  CONNECT
+    ? `
+<aside class="connect" id="connect" aria-label="Connect with ${esc(CONNECT.name)}" hidden>
+<img src="${base}${CONNECT.photo}" alt="${esc(CONNECT.name)}" width="72" height="72">
+<div><p><strong>${esc(CONNECT.message)}</strong></p>
+<p>${esc(CONNECT.invitation)}</p>
+<a href="${esc(CONNECT.url)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>${esc(CONNECT.button)}<span class="vh"> with ${esc(CONNECT.name)} on LinkedIn (opens in a new tab)</span></a></div>
+<button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+</aside>
+<script src="${base}assets/js/connect.js" defer></script>`
+    : '';
+
 const footer = (base, app) => `<footer>
 ${app ? '<p>Progress is saved only in this browser. Nothing you tick is sent anywhere.</p>\n' : ''}<p>The disciplines follow the Foundational Public Health Services: five program areas and eight capabilities, plus shared foundations. The skill statements, levels and role paths are a starting point, not an official curriculum. Your state’s laws, licensing rules and local protocols come first.</p>
 <p>Updated <time datetime="${UPDATED}">${new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>. Skill content is free to reuse with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <nav aria-label="Footer"><ul><li><a href="${base || './'}">Skill wheel</a></li><li><a href="${repository}">Source code on GitHub</a></li><li><a href="${repository}/issues/new/choose">Report a problem</a></li></ul></nav>
-</footer>`;
+</footer>${connect(base)}`;
 
 function page({
   title,

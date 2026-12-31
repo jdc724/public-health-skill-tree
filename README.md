@@ -62,7 +62,7 @@ An interactive map of the skills local health department staff need, with free t
 **With your own content:** fork this repository, then
 
 1. edit the skills, training links and role paths in [`assets/js/data.js`](assets/js/data.js);
-2. put your site address in [`site.json`](site.json), and replace or remove the Google verification code there;
+2. put your site address in [`site.json`](site.json), and replace or remove the `connect` message and Google verification code there;
 3. run `npm install` and `npm run build`, then commit;
 4. turn on GitHub Pages for the `main` branch, or copy the files to any web server.
 
@@ -106,4 +106,4 @@ Corrections and suggestions are welcome, especially from people who do this work
 
 Code is under the [MIT License](LICENSE). Skill content, meaning `assets/js/data.js` and the pages generated from it, is under [CC BY 4.0](LICENSE-CONTENT). To credit it: "Public Health Skill Tree by jdc724, CC BY 4.0", with a link to this repository.
 
-The discipline structure follows the [Foundational Public Health Services](https://phaboard.org/infrastructure/the-foundational-public-health-services/), from the Public Health Accreditation Board. The wheel was inspired by [AI Skill Tree](https://aiskilltree.xyz/). Linked trainings belong to their publishers. This is an independent project, not affiliated with or endorsed by any of them, and it isn't an official curriculum.
+The discipline structure follows the [Foundational Public Health Services](https://phaboard.org/infrastructure/the-foundational-public-health-services/), from the Public Health Accreditation Board. The wheel was inspired by [AI Skill Tree](https://aiskilltree.xyz/). Linked trainings belong to their publishers. The photo of John Corbin isn't covered by either license. This is an independent project, not affiliated with or endorsed by any of them, and it isn't an official curriculum.

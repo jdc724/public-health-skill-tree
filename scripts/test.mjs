@@ -31,6 +31,13 @@ try {
   // features
   const page = await open({ viewport: { width: 1300, height: 900 } });
   await page.goto(`${url}#overdose`);
+  assert.ok(await page.isVisible('#connect'), 'the invitation shows on a first visit');
+  await page.focus('#connect-close');
+  await page.keyboard.press('Enter');
+  assert.ok(await page.isHidden('#connect'), 'the invitation closes from the keyboard');
+  await page.goto(`${url}roles/`);
+  assert.ok(await page.isHidden('#connect'), 'the invitation stays closed on other pages');
+  await page.goto(`${url}#overdose`);
   await page.check('#can-0');
   await page.click('#k-plan');
   assert.equal(await page.locator('#bar-overdose .t.f').count(), 1, 'ticking a statement fills the wheel');

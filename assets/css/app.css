@@ -641,3 +641,98 @@ footer nav a {
   text-decoration: underline;
   border: 0;
 }
+
+/* floating invitation */
+.connect {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  width: min(400px, calc(100vw - 32px));
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 52px 18px 18px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px #0003;
+  line-height: 1.4;
+  animation: connect-in 0.4s ease-out;
+}
+@keyframes connect-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.connect img {
+  flex: none;
+  border-radius: 50%;
+}
+.connect p + p {
+  margin-top: 4px;
+}
+.connect a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.connect a:hover {
+  background: #004182;
+  text-decoration: underline;
+}
+.connect svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.connect button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+.connect button:hover {
+  background: var(--soft);
+}
+/* short screens and high zoom: sit in the page instead of covering it */
+@media (max-height: 480px) {
+  .connect {
+    position: static;
+    margin: 0 16px 24px;
+  }
+}
+@media print {
+  .connect {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .connect {
+    gap: 12px;
+    padding: 12px 48px 12px 12px;
+    font-size: 15px;
+  }
+  .connect img {
+    width: 52px;
+    height: 52px;
+  }
+  .connect a {
+    margin-top: 8px;
+  }
+}
