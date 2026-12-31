@@ -10,6 +10,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const {
   site: SITE,
   updated: UPDATED,
+  googleSiteVerification: GOOGLE,
   repository,
 } = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
 const checking = process.argv.includes('--check');
@@ -332,7 +333,7 @@ home = fill(
         },
       ],
     },
-  }),
+  }) + (GOOGLE ? `\n<meta name="google-site-verification" content="${esc(GOOGLE)}">` : ''),
 );
 home = fill(home, 'browse', browse(''));
 home = fill(home, 'footer', footer('', true));

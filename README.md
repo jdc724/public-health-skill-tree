@@ -62,7 +62,7 @@ An interactive map of the skills local health department staff need, with free t
 **With your own content:** fork this repository, then
 
 1. edit the skills, training links and role paths in [`assets/js/data.js`](assets/js/data.js);
-2. put your site address in [`site.json`](site.json);
+2. put your site address in [`site.json`](site.json), and replace or remove the Google verification code there;
 3. run `npm install` and `npm run build`, then commit;
 4. turn on GitHub Pages for the `main` branch, or copy the files to any web server.
 
